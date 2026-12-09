@@ -22,6 +22,11 @@ function App() {
     );
   };
 
+  const handleDelete = (id) => {
+    if (!window.confirm("本当によろしいですか？")) return;
+    setTodos(todos.filter((todo) => todo.id !== id));
+  };
+
   const total = todos.length;
   const completedCount = todos.filter((todo) => todo.completed).length;
   const incompleteCount = total - completedCount;
@@ -49,7 +54,7 @@ function App() {
             />
             {todo.text}
             <button>編集</button>
-            <button>削除</button>
+            <button onClick={() => handleDelete(todo.id)}>削除</button>
           </li>
         ))}
       </ul>
