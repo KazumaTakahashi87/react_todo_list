@@ -13,6 +13,15 @@ function App() {
     ]);
     setText("");
   };
+
+  const handleToggle = (id) => {
+    setTodos(
+      todos.map((todo) =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo,
+      ),
+    );
+  };
+
   return (
     <div>
       <h1>ToDo リスト</h1>
@@ -25,7 +34,11 @@ function App() {
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
-            <input type="checkbox" checked={todo.completed} readOnly />
+            <input
+              type="checkbox"
+              checked={todo.completed}
+              onChange={() => handleToggle(todo.id)}
+            />
             {todo.text}
             <button>編集</button>
             <button>削除</button>
