@@ -22,6 +22,10 @@ function App() {
     );
   };
 
+  const total = todos.length;
+  const completedCount = todos.filter((todo) => todo.completed).length;
+  const incompleteCount = total - completedCount;
+
   return (
     <div>
       <h1>ToDo リスト</h1>
@@ -31,6 +35,10 @@ function App() {
         onChange={(e) => setText(e.target.value)}
       />
       <button onClick={handleAdd}>保存</button>
+      <p>
+        全てのタスク：{total}　完了済み：{completedCount}　未完了：
+        {incompleteCount}
+      </p>
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
