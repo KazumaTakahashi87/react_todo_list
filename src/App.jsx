@@ -7,11 +7,13 @@ function App() {
   const [editingId, setEditingId] = useState(null);
   const [editText, setEditText] = useState("");
 
-  const handleAdd = () => {
-    if (text.trim() === "") return; // 空なら、何もしない
+  const handleAdd = (e) => {
+    e.preventDefault();
+    const trimmed = text.trim();
+    if (trimmed === "") return;
     setTodos([
       ...todos,
-      { id: crypto.randomUUID(), text: text, completed: false },
+      { id: crypto.randomUUID(), text: trimmed, completed: false },
     ]);
     setText("");
   };
@@ -35,12 +37,15 @@ function App() {
   };
 
   const handleEditSave = (id) => {
-    if (editText.trim() === "") return;
+    const trimmed = editText.trim();
+    if (trimmed === "") return; // 空なら保存しない（キャンセルで抜けられる）
     setTodos(
-      todos.map((todo) =>
-        todo.id === id ? { ...todo, text: editText } : todo,
-      ),
+      todos.map((todo) => (todo.id === id ? { ...todo, text: trimmed } : todo)),
     );
+    setEditingId(null);
+  };
+
+  const handleEditCancel = () => {
     setEditingId(null);
   };
 
@@ -49,21 +54,27 @@ function App() {
   const incompleteCount = total - completedCount;
 
   return (
-    <div>
+    <div className="app">
       <h1>ToDo リスト</h1>
-      <input
-        type="text"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-      />
-      <button onClick={handleAdd}>保存</button>
-      <p>
+
+      <form className="add-form" onSubmit={handleAdd}>
+        <input
+          type="text"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="やることを入力"
+        />
+        <button type="submit">保存</button>
+      </form>
+
+      <p className="count">
         全てのタスク：{total}　完了済み：{completedCount}　未完了：
         {incompleteCount}
       </p>
-      <ul>
+
+      <ul className="todo-list">
         {todos.map((todo) => (
-          <li key={todo.id}>
+          <li key={todo.id} className="todo-item">
             {editingId === todo.id ? (
               <>
                 <input
@@ -72,6 +83,7 @@ function App() {
                   onChange={(e) => setEditText(e.target.value)}
                 />
                 <button onClick={() => handleEditSave(todo.id)}>保存</button>
+                <button onClick={handleEditCancel}>キャンセル</button>
               </>
             ) : (
               <>
@@ -80,7 +92,11 @@ function App() {
                   checked={todo.completed}
                   onChange={() => handleToggle(todo.id)}
                 />
-                {todo.text}
+                <span
+                  className={todo.completed ? "todo-text done" : "todo-text"}
+                >
+                  {todo.text}
+                </span>
                 <button onClick={() => handleEditStart(todo)}>編集</button>
                 <button onClick={() => handleDelete(todo.id)}>削除</button>
               </>
