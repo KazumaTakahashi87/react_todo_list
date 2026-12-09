@@ -1,15 +1,27 @@
+import { useState } from "react";
 import "./App.css";
 
 function App() {
-  const todos = [
-    { id: 1, text: "掃除", completed: true },
-    { id: 2, text: "洗濯", completed: true },
-    { id: 3, text: "買い物", completed: false },
-  ];
+  const [todos, setTodos] = useState([]);
+  const [text, setText] = useState("");
 
+  const handleAdd = () => {
+    if (text.trim() === "") return; // 空なら、何もしない
+    setTodos([
+      ...todos,
+      { id: crypto.randomUUID(), text: text, completed: false },
+    ]);
+    setText("");
+  };
   return (
     <div>
       <h1>ToDo リスト</h1>
+      <input
+        type="text"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <button onClick={handleAdd}>保存</button>
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
