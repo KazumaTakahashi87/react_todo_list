@@ -1,16 +1,21 @@
-# React + Vite
+# React ToDo アプリ
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Vanilla JS で作った ToDo リストを、React で作り直したものです。
 
-Currently, two official plugins are available:
+## 機能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- ToDo の追加
+- 完了／未完了の切り替え
+- 件数の表示（全て・完了済み・未完了）
+- 削除（確認ダイアログつき）
+- その場での編集
 
-## React Compiler
+## 使用技術
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
 
-## Expanding the ESLint configuration
+## 起動方法
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+    npm install
+    npm run dev
