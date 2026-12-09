@@ -4,6 +4,8 @@ import "./App.css";
 function App() {
   const [todos, setTodos] = useState([]);
   const [text, setText] = useState("");
+  const [editingId, setEditingId] = useState(null);
+  const [editText, setEditText] = useState("");
 
   const handleAdd = () => {
     if (text.trim() === "") return; // 空なら、何もしない
@@ -27,6 +29,21 @@ function App() {
     setTodos(todos.filter((todo) => todo.id !== id));
   };
 
+  const handleEditStart = (todo) => {
+    setEditingId(todo.id);
+    setEditText(todo.text);
+  };
+
+  const handleEditSave = (id) => {
+    if (editText.trim() === "") return;
+    setTodos(
+      todos.map((todo) =>
+        todo.id === id ? { ...todo, text: editText } : todo,
+      ),
+    );
+    setEditingId(null);
+  };
+
   const total = todos.length;
   const completedCount = todos.filter((todo) => todo.completed).length;
   const incompleteCount = total - completedCount;
@@ -47,14 +64,27 @@ function App() {
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
-            <input
-              type="checkbox"
-              checked={todo.completed}
-              onChange={() => handleToggle(todo.id)}
-            />
-            {todo.text}
-            <button>編集</button>
-            <button onClick={() => handleDelete(todo.id)}>削除</button>
+            {editingId === todo.id ? (
+              <>
+                <input
+                  type="text"
+                  value={editText}
+                  onChange={(e) => setEditText(e.target.value)}
+                />
+                <button onClick={() => handleEditSave(todo.id)}>保存</button>
+              </>
+            ) : (
+              <>
+                <input
+                  type="checkbox"
+                  checked={todo.completed}
+                  onChange={() => handleToggle(todo.id)}
+                />
+                {todo.text}
+                <button onClick={() => handleEditStart(todo)}>編集</button>
+                <button onClick={() => handleDelete(todo.id)}>削除</button>
+              </>
+            )}
           </li>
         ))}
       </ul>
